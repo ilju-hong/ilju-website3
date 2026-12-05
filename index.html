@@ -551,12 +551,14 @@
                     replies: [
                         { text: "어쩌다 이렇게 된거임 과정이 너무 많이 생략됐음", likes: 0 },
                         { isAuthor: true, text: "멍둥 싸우고 둥이 뛰쳐나간 날 멍오빠가 둥이 찾으러 갔잖아 그때 멍오빠가 둥이한테 부정하고 싶었는데 너 좋아하는 것 같다고 했대 둥이는 좋아하는것도 아니고 좋아하는거 같은거는 뭐냐고 자기랑 어떻게 하고 싶냐고 물었고 멍오빠 거기서 답답하게 거기까진 잘 모르겠다 시전해서 둥이가 알게 되면 다시 오라고 함 그러다 순애남이 등장함 왜 순애남이냐면 둥이 말로는 썸남이라는데 이게 어떻게 썸임 걍 순애남의 짝사랑이지 순애남 너무 안타깝고 나도 빨리 멍둥 사겼으면 좋겠음 아 답답해 옆에서 보는것도 힘들다", likes: 0 },
+                    ]
                 },
                 {
                     isAuthor: true, text: "둥이 데이트 갔는데 멍오빠 주인 기다리는 강아지처럼 내내 문 만 보네 아이고", likes: 0,
                     replies: [
                         { text: "멍오빠 업보빔 맞는거 보니까 마음 아프네 그래도 난 둥이 편임", likes: 0 },
                         { text: "둥아 집에 빨리 와라 대형견 기다린댄다", likes: 0 },
+                    ]
                 },
                  {
                     isAuthor: true, text: "내 혈육의 연애 이렇게까지 자세히 알고 싶지 않았어 ㅅㅂ", likes: 0,
@@ -565,6 +567,7 @@
                         { text: "끝났네 멍오빠 뭐함 걍 갈겨", likes: 0 },
                         { text: "윗댓 미쳤낰ㅋㅋㅋ 뭘 갈기는데", likes: 0 },
                         { text: "고백 갈기라고ㅎㅎ", likes: 0 },   
+                    ]
                 },
                 {
                     isAuthor: true, text: "둥이 차였대~~ 순애남이 사람 마음은 노력해도 안되는것 같다고 했대 자기가 고등학교 때 둥이 그만 좋아해보려고 노력했는데 안됐던 것처럼 둥이도 멍오빠 그만 좋아하는거 못할거라고 그 형도 둥이 많이 좋아하는 것 같으니까 행복하라고 보내줬대 고딩때도 참 괜찮은 애라고 생각했었는데 잘 컸구만", likes: 0,
@@ -572,6 +575,7 @@
                         { text: "순애남 나 가질래", likes: 0 },
                         { isAuthor: true, text: "나도 너 오래 좋아해서 마음 정리하는데 시간 좀 걸릴거야 한동안은 나도 조금만 신경써줘 라고 하셨답니다 순애남 기다리기 가능?", likes: 0 },
                         { text: "응 포기할게", likes: 0 },
+                    ]
                 },
             ]
         };
@@ -617,7 +621,7 @@
                             const [cIdx, rIdx] = key.split('_').map(Number);
                             const c = POST_DATA.comments[cIdx];
                             if (!c) return;
-                            if (Number.isNaN(rIdx)) c.likes = val;
+                            if (rIdx === undefined) c.likes = val;
                             else if (c.replies && c.replies[rIdx]) c.replies[rIdx].likes = val;
                         });
                     } else {
